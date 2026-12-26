@@ -158,6 +158,13 @@
 # On NVIDIA with gpl, a pipeline's optimised build pushes one descriptor set for both stages when they fit, instead of
 # the fast link's two independent sets. Read at start.
 # gpl_push = 1
+# A graphics pipeline is the fast link of its stage libraries and nothing more, at boot (the prebuild) and during play
+# alike; the optimised build never replaces it. On the AMD integrated GPU the numbers come from, building the known
+# 6122 pipelines drops from about 37 s to 2.9 s, with the same picture and frame rate, because the game is bound by its
+# submits and not by the optimised code. What it saves depends on how much of a start is spent compiling: on an NVIDIA
+# card with a warm pipeline cache the start was about 1.2 s slower with it. The pipeline cache is read and written as
+# before either way. Default: off.
+# pipe_fast_only = 0
 
 # Textures and memory.
 # ASTC texture decoding: native (the GPU's own ASTC support), gpu (a compute shader), cpu, or auto (native when the GPU
