@@ -667,6 +667,10 @@ static const char *const text_en[UI_TEXT_COUNT] = {
                                 "older, which draws characters black with it, and on Intel's Windows driver for "
                                 "integrated GPUs, which draws coloured noise on foliage; on elsewhere.",
     [UI_MENU_VK_SUBGROUP_PIN] = "Pin subgroup size", [UI_MENU_VK_SUBGROUP_PIN_DESC] = "Fixes the shader subgroup size.",
+    [UI_MENU_RESHADE_DEPTH] = "ReShade depth",
+    [UI_MENU_RESHADE_DEPTH_DESC] = "Gives ReShade 6.8.0+ (with add-on support, Windows) a steady depth buffer made from "
+                                  "the G-buffer. Turn off ReShade's Generic Depth add-on and keep its depth settings at "
+                                  "their defaults. Restart required.",
     [UI_MENU_TRACE] = "Performance log", [UI_MENU_TRACE_DESC] = "Writes frame timings to a file.",
     [UI_MENU_FLIGHT] = "Flight recorder",
     [UI_MENU_FLIGHT_DESC] = "Keeps a short history and saves it when a frame freezes.",
@@ -1522,6 +1526,10 @@ static const char *const text_ru[UI_TEXT_COUNT] = {
                                 "включён на остальных.",
     [UI_MENU_VK_SUBGROUP_PIN] = "Фиксировать размер подгруппы",
     [UI_MENU_VK_SUBGROUP_PIN_DESC] = "Фиксирует размер подгруппы шейдера.",
+    [UI_MENU_RESHADE_DEPTH] = "Глубина для ReShade",
+    [UI_MENU_RESHADE_DEPTH_DESC] = "Передаёт в ReShade 6.8.0+ (с поддержкой add-on, Windows) стабильный буфер глубины "
+                                  "из G-buffer. Отключите Generic Depth в ReShade и оставьте настройки глубины по "
+                                  "умолчанию. Требуется перезапуск.",
     [UI_MENU_TRACE] = "Журнал производительности", [UI_MENU_TRACE_DESC] = "Пишет время кадров в файл.",
     [UI_MENU_FLIGHT] = "Запись последних кадров (для отчёта о фризе)",
     [UI_MENU_FLIGHT_DESC] = "Хранит короткую историю и сохраняет её, когда кадр подвисает.",
@@ -2139,6 +2147,10 @@ static const char *const text_pt_br[UI_TEXT_COUNT] = {
                                 "ligado nos demais.",
     [UI_MENU_VK_SUBGROUP_PIN] = "Fixar tamanho do subgrupo",
     [UI_MENU_VK_SUBGROUP_PIN_DESC] = "Fixa o tamanho do subgrupo dos shaders.",
+    [UI_MENU_RESHADE_DEPTH] = "Profundidade para ReShade",
+    [UI_MENU_RESHADE_DEPTH_DESC] = "Fornece ao ReShade 6.8.0+ (com suporte a add-on, Windows) um buffer de profundidade "
+                                  "estável feito do G-buffer. Desative o Generic Depth no ReShade e mantenha as opções "
+                                  "de profundidade no padrão. Requer reinício.",
     [UI_MENU_TRACE] = "Registro de desempenho", [UI_MENU_TRACE_DESC] = "Grava os tempos de quadro num arquivo.",
     [UI_MENU_FLIGHT] = "Caixa-preta",
     [UI_MENU_FLIGHT_DESC] = "Guarda um histórico curto e o salva quando um quadro trava.",
@@ -3133,6 +3145,9 @@ static const char *const text_zh_hans[UI_TEXT_COUNT] = {
                                 "其他显卡上为开启。",
     [UI_MENU_VK_SUBGROUP_PIN] = "固定子群大小",
     [UI_MENU_VK_SUBGROUP_PIN_DESC] = "固定着色器的子群大小。",
+    [UI_MENU_RESHADE_DEPTH] = "ReShade 深度缓冲",
+    [UI_MENU_RESHADE_DEPTH_DESC] = "为 ReShade 6.8.0+（含附加组件支持，仅限 Windows）提供由 G-buffer 生成的稳定深度缓冲。"
+                                  "请在 ReShade 中关闭 Generic Depth 并保持深度设置为默认值。需重启生效。",
     [UI_MENU_TRACE] = "性能日志",
     [UI_MENU_TRACE_DESC] = "把每帧耗时写入文件。",
     [UI_MENU_FLIGHT] = "飞行记录仪",
@@ -11111,6 +11126,10 @@ static const char *const text_vi[UI_TEXT_COUNT] = {
     [UI_MENU_VK_DYN_A2C] = "Alpha sang độ phủ động",
     [UI_MENU_VK_DYN_A2C_DESC] = "Buộc bật hoặc tắt alpha sang độ phủ động. Mặc định: tắt trên trình điều khiển của AMD cho RDNA 2 trở xuống, nơi nhân vật bị vẽ đen khi bật, và trên trình điều khiển Windows của Intel cho GPU tích hợp, nơi tán lá bị nhiễu màu; bật ở các nơi khác.",
     [UI_MENU_VK_SUBGROUP_PIN] = "Ghim kích thước nhóm con", [UI_MENU_VK_SUBGROUP_PIN_DESC] = "Cố định kích thước nhóm con của bộ đổ bóng.",
+    [UI_MENU_RESHADE_DEPTH] = "Độ sâu cho ReShade",
+    [UI_MENU_RESHADE_DEPTH_DESC] = "Cung cấp cho ReShade 6.8.0+ (có hỗ trợ add-on, Windows) bộ đệm độ sâu ổn định tạo từ "
+                                  "G-buffer. Hãy tắt Generic Depth trong ReShade và giữ cài đặt độ sâu mặc định. "
+                                  "Cần khởi động lại.",
     [UI_MENU_TRACE] = "Nhật ký hiệu năng", [UI_MENU_TRACE_DESC] = "Ghi thời gian khung hình ra tệp.",
     [UI_MENU_FLIGHT] = "Hộp đen",
     [UI_MENU_FLIGHT_DESC] = "Giữ một lịch sử ngắn và lưu lại khi một khung hình bị đứng.",

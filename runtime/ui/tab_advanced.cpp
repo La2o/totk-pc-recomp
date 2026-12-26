@@ -27,6 +27,9 @@ static const char *const kAdvancedKeys[] = {
     "LOD_GUARD", "FIX_C0", "FIX_ZERO", "BIND_SKIP", "SHADER_MEMO", "PIPE_MEMO", "TEX_MEMO",
     "DESC_TEMPLATE", "PUSH_SKIP", "SPLIT_DRAWS",
     "VK_VALIDATION", "VK_DYN_VERTEX", "VK_DYN_A2C", "VK_SUBGROUP_PIN",
+#ifdef _WIN32
+    "RESHADE_DEPTH",
+#endif
     "TRACE", "FLIGHT", "FLIGHT_SPIKE_MS", "PASS_CRUMBS", "CONSOLE", "ADDR_REPORT", "INPUT_RECORD",
 };
 
@@ -155,6 +158,9 @@ void tab_advanced_rows(float scale) {
     opt_choice("TOTK_VK_DYN_VERTEX", UI_MENU_VK_DYN_VERTEX, dyn, 3, UI_MENU_VK_DYN_VERTEX_DESC);
     opt_choice("TOTK_VK_DYN_A2C", UI_MENU_VK_DYN_A2C, dyn, 3, UI_MENU_VK_DYN_A2C_DESC);
     opt_toggle("TOTK_VK_SUBGROUP_PIN", UI_MENU_VK_SUBGROUP_PIN, UI_MENU_VK_SUBGROUP_PIN_DESC);
+#ifdef _WIN32
+    opt_toggle("TOTK_RESHADE_DEPTH", UI_MENU_RESHADE_DEPTH, UI_MENU_RESHADE_DEPTH_DESC);
+#endif
 
     opt_group(UI_MENU_GROUP_DIAG);
     row_set_or_not("TOTK_TRACE", UI_MENU_TRACE, UI_MENU_TRACE_DESC, "perf");
