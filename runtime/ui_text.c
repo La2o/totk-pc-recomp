@@ -671,6 +671,9 @@ static const char *const text_en[UI_TEXT_COUNT] = {
     [UI_MENU_RESHADE_DEPTH_DESC] = "Gives ReShade 6.8.0+ (with add-on support, Windows) a steady depth buffer made from "
                                   "the G-buffer. Turn off ReShade's Generic Depth add-on and keep its depth settings at "
                                   "their defaults. Restart required.",
+    [UI_MENU_STARTUP_MONITOR] = "Startup monitor",
+    [UI_MENU_STARTUP_MONITOR_DESC] = "Monitor where the game window opens (restart to apply). Auto lets the desktop place it; 1 is the primary display and 2+ are the remaining displays in OS order. If the chosen monitor is disconnected, it falls back to Auto.",
+    [UI_MENU_STARTUP_MONITOR_AUTO] = "Auto",
     [UI_MENU_TRACE] = "Performance log", [UI_MENU_TRACE_DESC] = "Writes frame timings to a file.",
     [UI_MENU_FLIGHT] = "Flight recorder",
     [UI_MENU_FLIGHT_DESC] = "Keeps a short history and saves it when a frame freezes.",
@@ -1530,6 +1533,9 @@ static const char *const text_ru[UI_TEXT_COUNT] = {
     [UI_MENU_RESHADE_DEPTH_DESC] = "Передаёт в ReShade 6.8.0+ (с поддержкой add-on, Windows) стабильный буфер глубины "
                                   "из G-buffer. Отключите Generic Depth в ReShade и оставьте настройки глубины по "
                                   "умолчанию. Требуется перезапуск.",
+    [UI_MENU_STARTUP_MONITOR] = "Монитор при запуске",
+    [UI_MENU_STARTUP_MONITOR_DESC] = "Монитор, на котором открывается окно игры (нужен перезапуск). «Авто» оставляет выбор системе; 1 — основной дисплей, 2 и выше — остальные по порядку ОС. Если выбранный монитор отключён, сработает «Авто».",
+    [UI_MENU_STARTUP_MONITOR_AUTO] = "Авто",
     [UI_MENU_TRACE] = "Журнал производительности", [UI_MENU_TRACE_DESC] = "Пишет время кадров в файл.",
     [UI_MENU_FLIGHT] = "Запись последних кадров (для отчёта о фризе)",
     [UI_MENU_FLIGHT_DESC] = "Хранит короткую историю и сохраняет её, когда кадр подвисает.",
@@ -2151,6 +2157,9 @@ static const char *const text_pt_br[UI_TEXT_COUNT] = {
     [UI_MENU_RESHADE_DEPTH_DESC] = "Fornece ao ReShade 6.8.0+ (com suporte a add-on, Windows) um buffer de profundidade "
                                   "estável feito do G-buffer. Desative o Generic Depth no ReShade e mantenha as opções "
                                   "de profundidade no padrão. Requer reinício.",
+    [UI_MENU_STARTUP_MONITOR] = "Monitor inicial",
+    [UI_MENU_STARTUP_MONITOR_DESC] = "Monitor onde a janela do jogo abre (requer reinício). Automático deixa o sistema escolher; 1 é o monitor principal e 2+ são os demais na ordem do sistema. Se o monitor escolhido estiver desconectado, volta para Automático.",
+    [UI_MENU_STARTUP_MONITOR_AUTO] = "Automático",
     [UI_MENU_TRACE] = "Registro de desempenho", [UI_MENU_TRACE_DESC] = "Grava os tempos de quadro num arquivo.",
     [UI_MENU_FLIGHT] = "Caixa-preta",
     [UI_MENU_FLIGHT_DESC] = "Guarda um histórico curto e o salva quando um quadro trava.",
@@ -3148,6 +3157,9 @@ static const char *const text_zh_hans[UI_TEXT_COUNT] = {
     [UI_MENU_RESHADE_DEPTH] = "ReShade 深度缓冲",
     [UI_MENU_RESHADE_DEPTH_DESC] = "为 ReShade 6.8.0+（含附加组件支持，仅限 Windows）提供由 G-buffer 生成的稳定深度缓冲。"
                                   "请在 ReShade 中关闭 Generic Depth 并保持深度设置为默认值。需重启生效。",
+    [UI_MENU_STARTUP_MONITOR] = "启动显示器",
+    [UI_MENU_STARTUP_MONITOR_DESC] = "游戏窗口打开所在的显示器（需重启生效）。自动交由系统决定；1 为主显示器，2 及以上为系统枚举顺序中的其他显示器。若所选显示器已断开，则回退为自动。",
+    [UI_MENU_STARTUP_MONITOR_AUTO] = "自动",
     [UI_MENU_TRACE] = "性能日志",
     [UI_MENU_TRACE_DESC] = "把每帧耗时写入文件。",
     [UI_MENU_FLIGHT] = "飞行记录仪",
@@ -6628,6 +6640,9 @@ static const char *const text_es[UI_TEXT_COUNT] = {
                                 "los personajes en negro; activado en los demás.",
     [UI_MENU_VK_SUBGROUP_PIN] = "Fijar tamaño de subgrupo",
     [UI_MENU_VK_SUBGROUP_PIN_DESC] = "Fija el tamaño de subgrupo de los shaders.",
+    [UI_MENU_STARTUP_MONITOR] = "Monitor inicial",
+    [UI_MENU_STARTUP_MONITOR_DESC] = "Monitor en el que se abre la ventana del juego (requiere reiniciar). Automático deja que el sistema decida; 1 es la pantalla principal y 2 o más son las demás según el orden del sistema. Si el monitor elegido está desconectado, vuelve a Automático.",
+    [UI_MENU_STARTUP_MONITOR_AUTO] = "Automático",
     [UI_MENU_TRACE] = "Registro de rendimiento",
     [UI_MENU_TRACE_DESC] = "Escribe los tiempos de fotograma en un archivo.",
     [UI_MENU_FLIGHT] = "Caja negra",
@@ -11546,6 +11561,9 @@ static const char *const text_vi[UI_TEXT_COUNT] = {
     [UI_MENU_RESHADE_DEPTH_DESC] = "Cung cấp cho ReShade 6.8.0+ (có hỗ trợ add-on, Windows) bộ đệm độ sâu ổn định tạo từ "
                                   "G-buffer. Hãy tắt Generic Depth trong ReShade và giữ cài đặt độ sâu mặc định. "
                                   "Cần khởi động lại.",
+    [UI_MENU_STARTUP_MONITOR] = "Màn hình khởi động",
+    [UI_MENU_STARTUP_MONITOR_DESC] = "Màn hình mở cửa sổ trò chơi (cần khởi động lại). Tự động để hệ thống quyết định; 1 là màn hình chính và từ 2 trở lên là các màn hình còn lại theo thứ tự hệ thống. Nếu màn hình đã chọn bị ngắt kết nối, sẽ quay về Tự động.",
+    [UI_MENU_STARTUP_MONITOR_AUTO] = "Tự động",
     [UI_MENU_TRACE] = "Nhật ký hiệu năng", [UI_MENU_TRACE_DESC] = "Ghi thời gian khung hình ra tệp.",
     [UI_MENU_FLIGHT] = "Hộp đen",
     [UI_MENU_FLIGHT_DESC] = "Giữ một lịch sử ngắn và lưu lại khi một khung hình bị đứng.",

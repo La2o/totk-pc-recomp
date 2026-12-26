@@ -208,6 +208,42 @@ int gfx_window_monitor_size(int *w, int *h) {
     return gfx_window_monitor_cached(w, h);
 }
 
+typedef struct {
+    int count, secondary, wanted, found;
+    char *buf;
+    size_t cap;
+} MonitorList;
+
+static BOOL CALLBACK enum_monitor_list(HMONITOR mon, HDC dc, LPRECT rect, LPARAM data) {
+    (void)dc;
+    (void)rect;
+    MonitorList *l = (MonitorList *)data;
+    MONITORINFO mi = {.cbSize = sizeof mi};
+    if (!GetMonitorInfoW(mon, &mi)) return TRUE;
+    int number = wsys_monitor_number(mi.dwFlags & MONITORINFOF_PRIMARY, &l->secondary);
+    l->count++;
+    if (l->wanted > 0 && number == l->wanted && l->buf && l->cap) {
+        RECT r = mi.rcMonitor;
+        snprintf(l->buf, l->cap, "%d (%ldx%ld)", number, r.right - r.left, r.bottom - r.top);
+        l->found = 1;
+    }
+    return TRUE;
+}
+
+int gfx_window_monitor_count(void) {
+    MonitorList l = {0};
+    EnumDisplayMonitors(NULL, NULL, enum_monitor_list, (LPARAM)&l);
+    return l.count;
+}
+
+int gfx_window_monitor_label(int number, char *buf, size_t cap) {
+    if (number <= 0 || !buf || !cap) return 0;
+    buf[0] = '\0';
+    MonitorList l = {.wanted = number, .buf = buf, .cap = cap};
+    EnumDisplayMonitors(NULL, NULL, enum_monitor_list, (LPARAM)&l);
+    return l.found;
+}
+
 static LRESULT CALLBACK wnd_proc(HWND h, UINT m, WPARAM w, LPARAM l) {
     LRESULT input_res;
     if (input_window_msg(h, m, w, l, &input_res)) return input_res;

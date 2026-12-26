@@ -150,6 +150,33 @@ int gfx_window_monitor_size(int *w, int *h) {
     return 1;
 }
 
+int gfx_window_monitor_count(void) {
+    int count = 0;
+    SDL_DisplayID *ids = SDL_GetDisplays(&count);
+    SDL_free(ids);
+    return ids ? count : 0;
+}
+
+int gfx_window_monitor_label(int number, char *buf, size_t cap) {
+    if (number <= 0 || !buf || !cap) return 0;
+    buf[0] = '\0';
+    int count = 0, secondary = 0, found = 0;
+    SDL_DisplayID primary = SDL_GetPrimaryDisplay();
+    SDL_DisplayID *ids = SDL_GetDisplays(&count);
+    for (int i = 0; ids && i < count; i++) {
+        if (wsys_monitor_number(ids[i] == primary, &secondary) != number) continue;
+        const char *name = SDL_GetDisplayName(ids[i]);
+        SDL_Rect b = {0};
+        if (name && *name) snprintf(buf, cap, "%d: %s", number, name);
+        else if (SDL_GetDisplayBounds(ids[i], &b)) snprintf(buf, cap, "%d (%dx%d)", number, b.w, b.h);
+        else snprintf(buf, cap, "%d", number);
+        found = 1;
+        break;
+    }
+    SDL_free(ids);
+    return found;
+}
+
 static void density_update(void) {
     float d = SDL_GetWindowPixelDensity(g_win);
     __atomic_store_n(&g_density_milli, (int32_t)((d > 0 ? d : 1) * 1000 + 0.5f), __ATOMIC_RELAXED);
